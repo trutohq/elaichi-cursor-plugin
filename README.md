@@ -1,8 +1,8 @@
 # Elaichi for Cursor
 
-Elaichi is an agent platform for companies. Connect the software your teams
-already run on, curate toolboxes of MCP tools, and point Cursor at one org-wide
-endpoint over OAuth. Every agent stays inside the permissions the person it acts
+Elaichi is an agent platform for people and teams. Connect the apps you
+already use, curate toolboxes of MCP tools, and point Cursor at one endpoint
+over OAuth. It works for one person across several AI clients, and for teams. Every agent stays inside the permissions the person it acts
 for already has, and every call is checked and logged.
 
 This plugin is the pointer to that endpoint, and it also carries the
@@ -29,7 +29,7 @@ Because the calls travel through Elaichi rather than around it:
 The alternative, a separate MCP server per application, each with its own URL
 and its own credential, on each developer's machine, is the thing this replaces.
 
-Two people on the same team can install this plugin and see different tools.
+Two people can install this plugin and see different tools.
 That is not a quirk, it is the boundary doing its job.
 
 ## What is behind the endpoint
