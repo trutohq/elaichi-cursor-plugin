@@ -5,9 +5,10 @@ description: Start here for any Elaichi question — what it is, what its words 
 
 # Elaichi
 
-Elaichi is an agent platform for companies. It connects the software a company
-already runs on and lets agents do real work in those systems, inside the same
-permissions the company already grants its people.
+Elaichi is an agent platform for people and teams. It connects the apps you
+already use and lets agents do real work in them, inside the permissions each
+person already has. It is worth it for one person who uses several apps across
+several AI clients, and for teams.
 
 Two things carry the product, and most AI tooling offers only one of them:
 
@@ -16,8 +17,8 @@ Two things carry the product, and most AI tooling offers only one of them:
 - **Restraint** — an agent never getting more access than the person it acts
   for.
 
-The reach is delivered over MCP. One org-wide endpoint, authorized with OAuth,
-works with Claude, ChatGPT, Cursor, Microsoft Copilot and any other MCP client. **MCP is how the
+The reach is delivered over MCP. One endpoint, authorized with OAuth,
+works with Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and any other MCP client. **MCP is how the
 product is delivered, not what the product is** — so a question about Elaichi
 is usually a question about access, not about a protocol.
 
@@ -92,7 +93,7 @@ trigger; a synthetic tool runs **when an agent calls it**.
    fewer, better-named tools with some inputs locked down.
 3. **Connect your AI client.** Click **Connect** (labeled **Connect an AI
    client** when the workflow platform is on) under the sidebar's list, copy
-   the MCP endpoint, and add it to Claude, ChatGPT, Cursor, Microsoft Copilot or another MCP
+   the MCP endpoint, and add it to Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot or another MCP
    client.
 
 Full walkthrough: [Getting started](https://elaichi.ai/docs/getting-started).
@@ -207,7 +208,7 @@ The API host is the same either way.
 | The question is about | Load |
 |---|---|
 | Acting through an attached Elaichi MCP server — searching for a tool, running one, reading a refusal | [elaichi-mcp](../elaichi-mcp/SKILL.md) |
-| Setting up Claude, ChatGPT, Cursor, Microsoft Copilot or another MCP client, and why a client shows no tools | [elaichi-clients](../elaichi-clients/SKILL.md) |
+| Setting up Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot or another MCP client, and why a client shows no tools | [elaichi-clients](../elaichi-clients/SKILL.md) |
 | Connecting an account, connection health, transfer, offboarding, custom and remote MCP connectors | [elaichi-connections](../elaichi-connections/SKILL.md) |
 | Toolboxes, templates, stamping, frozen parameters, delegation, toolbox skills, synthetic tools | [elaichi-toolboxes](../elaichi-toolboxes/SKILL.md) |
 | Workflows: triggers, steps, approvals, runs, sessions, webhooks, spend limits | [elaichi-automations](../elaichi-automations/SKILL.md) |

@@ -1,6 +1,6 @@
 ---
 name: elaichi-mcp
-description: Use the Elaichi MCP server well — find a connected tool with search_tools, run it with read_tool, execute_tool or run_code, pick the right account, read a refusal or "restricted" result, ask an admin for access, and work out why a tool is missing. For any MCP client (Claude, ChatGPT, Cursor, Microsoft Copilot and others). Use when an Elaichi MCP server is attached and you need to act on the user's connected apps, or explain why a tool is missing, refused or restricted, or which account to use. Read it before the first search_tools call.
+description: Use the Elaichi MCP server well — find a connected tool with search_tools, run it with read_tool, execute_tool or run_code, pick the right account, read a refusal or "restricted" result, ask an admin for access, and work out why a tool is missing. For any MCP client (Claude, ChatGPT, Perplexity, Grok, Cursor, Microsoft Copilot and others). Use when an Elaichi MCP server is attached and you need to act on the user's connected apps, or explain why a tool is missing, refused or restricted, or which account to use. Read it before the first search_tools call.
 ---
 
 # Using the Elaichi MCP endpoint
@@ -218,9 +218,20 @@ large connector's whole schema set.
 
 ## Files
 
-A tool's file argument takes a `file_id`. Get one from
-`elaichi__file__upload_request` (the user uploads from their machine; you never
-see the bytes) or `elaichi__file__create` (text you wrote).
+A tool's file argument takes a `file_id`. Take one the first way that works:
+
+1. One an earlier tool returned, or the file downloaded from the app it lives
+   in (Drive, Gmail, Slack, Dropbox: its download tool returns a `file_…`).
+2. Text or data you wrote: `elaichi__file__create`.
+3. A file on the user's machine or attached in chat: the client uploads it
+   automatically. With a shell, `elaichi__file__upload_link`; in ChatGPT,
+   `elaichi__file__import_attachment`.
+4. A public web address: `elaichi__file__import_url`.
+5. Only when none of those is available or they failed:
+   `elaichi__file__upload_request`, which has the user pick the file on a page.
+
+Use a tool only if it is in `tools/list`; if it is not, go to the next option.
+You never see the bytes of an uploaded file.
 
 To see what is **in** a file (a screenshot a tool downloaded, a CSV export),
 call `elaichi__file__read` with its `file_id`: a chat client reads the image or
@@ -281,7 +292,7 @@ unmet once they leave.
 
 ## Playbooks and resources on the server
 
-The endpoint ships five MCP prompts. They appear in the client's prompt or
+The endpoint ships six MCP prompts. They appear in the client's prompt or
 slash menu, not in `tools/list`, and only when this grant can call every
 operation they need. Many clients do not show prompts; the sections above are
 the same procedures.
@@ -293,6 +304,7 @@ the same procedures.
 | `audit_access` | Who in the org can reach what |
 | `offboard_member` | Prepare to remove someone safely |
 | `build_shared_toolbox` | Curate tools, freeze parameters, share |
+| `build_toolbox_for_job` | Build a small toolbox for one job, with a skill |
 
 Resources a person can attach: `elaichi://connections` (accounts with their
 exact `connection` labels), `elaichi://connection/{id}`,
